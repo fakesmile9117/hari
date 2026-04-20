@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kokila Printers - High Quality Printing Solutions</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-card: rgba(30, 30, 30, 0.8);
+  --accent-blue: #4d7cff;
+  --accent-purple: #8b5cf6;
+  --accent-cyan: #06d6a0;
+  --accent-orange: #ff6b35;
+  --accent-pink: #ec4899;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0b0;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glow-blue: 0 0 30px rgba(77, 124, 255, 0.3);
+  --glow-purple: 0 0 30px rgba(139, 92, 246, 0.3);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--accent-purple); border-radius: 3px; }
+
+/* Particle Canvas */
+#particles-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Navigation */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(20px);
+  background: rgba(0, 0, 0, 0.85);
+  border-bottom: 1px solid var(--glass-border);
+  transition: all 0.4s ease;
+}
+
+.nav.scrolled {
+  padding: 12px 40px;
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: white;
+  box-shadow: var(--glow-purple);
+}
+
+.logo-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.logo-sub {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--accent-purple);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--text-primary); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.nav-cta:hover::before {
+  left: 100%;
+}
+
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-blue);
+}
+
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 5px;
+}
+
+.mobile-toggle span {
+  width: 24px; height: 2px;
+  background: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 40px 80px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+}
+
+.hero-glow-1 {
+  position: absolute;
+  top: 20%; left: 30%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(77, 124, 255, 0.08) 0%, transparent 70%);
+  animation: float 8s ease-in-out infinite;
+}
+
+.hero-glow-2 {
+  position: absolute;
+  bottom: 20%; right: 20%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, transparent 70%);
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  margin-bottom: 32px;
+  backdrop-filter: blur(10px);
+  animation: fadeInDown 1s ease forwards;
+  opacity: 0;
+}
+
+.hero-badge-dot {
+  width: 6px; height: 6px;
+  background: var(--accent-cyan);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  animation: fadeInUp 1s ease 0.2s forwards;
+  opacity: 0;
+}
+
+.hero h1 .gradient-text {
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 50%, var(--accent-pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: clamp(16px, 2vw, 20px);
+  color: var(--text-secondary);
+  margin-bottom: 48px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeInUp 1s ease 0.4s forwards;
+  opacity: 0;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeInUp 1s ease 0.6s forwards;
+  opacity: 0;
+}
+
+.btn-primary {
+  padding: 16px 36px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-primary:hover::before { left: 100%; }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(77, 124, 255, 0.4); }
+
+.btn-secondary {
+  padding: 16px 36px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  letter-spacing: 0.5px;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-purple);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+/* 3D Scene Container */
+.hero-3d {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#three-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Liquid Effect */
+.liquid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.liquid-overlay.active {
+  opacity: 1;
+}
+
+/* Orbital rings behind hero */
+.orbital-rings {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+
+.ring {
+  position: absolute;
+  border: 1px solid rgba(77, 124, 255, 0.1);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ringRotate 20s linear infinite;
+}
+
+.ring-1 { width: 300px; height: 300px; }
+.ring-2 { width: 500px; height: 500px; animation-duration: 30s; animation-direction: reverse; border-color: rgba(139, 92, 246, 0.08); }
+.ring-3 { width: 700px; height: 700px; animation-duration: 40s; border-color: rgba(236, 72, 153, 0.05); }
+
+.ring-dot {
+  position: absolute;
+  width: 6px; height: 6px;
+  background: var(--accent-blue);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-blue);
+}
+
+.ring-1 .ring-dot { top: 0; left: 50%; transform: translate(-50%, -50%); }
+.ring-2 .ring-dot { top: 50%; right: 0; transform: translate(50%, -50%); background: var(--accent-purple); box-shadow: 0 0 10px var(--accent-purple); }
+.ring-3 .ring-dot { bottom: 0; left: 50%; transform: translate(-50%, 50%); background: var(--accent-pink); box-shadow: 0 0 10px var(--accent-pink); }
+
+/* Section Styling */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 120px 40px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.section-tag {
+  display: inline-block;
+  padding: 6px 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-purple);
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.section-header p {
+  color: var(--text-secondary);
+  font-size: 16px;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Services Section */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.service-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 40px 32px;
+  backdrop-filter: blur(20px);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, rgba(77, 124, 255, 0.1), rgba(139, 92, 246, 0.1));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.service-card:hover::before { opacity: 1; }
+
+.service-card:hover {
+  transform: translateY(-8px) rotateX(2deg) rotateY(-2deg);
+  border-color: rgba(77, 124, 255, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), var(--glow-blue);
+}
+
+.service-icon {
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, rgba(77, 124, 255, 0.15), rgba(139, 92, 246, 0.15));
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  font-size: 28px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1.1) rotateZ(5deg);
+  box-shadow: var(--glow-purple);
+}
+
+.service-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.service-card p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  position: relative;
+}
+
+.service-card .service-arrow {
+  position: absolute;
+  bottom: 32px; right: 32px;
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+  color: var(--accent-blue);
+}
+
+.service-card:hover .service-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* About Section */
+.about-section {
+  background: var(--bg-secondary);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.about-visual {
+  position: relative;
+  height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-cube-container {
+  width: 300px;
+  height: 300px;
+  perspective: 800px;
+}
+
+.about-cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: cubeRotate 15s ease-in-out infinite;
+}
+
+.cube-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.cube-face .stat-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cube-face .stat-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.cube-front  { transform: translateZ(150px); }
+.cube-back   { transform: rotateY(180deg) translateZ(150px); }
+.cube-right  { transform: rotateY(90deg) translateZ(150px); }
+.cube-left   { transform: rotateY(-90deg) translateZ(150px); }
+
+.about-content h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.about-content p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 32px;
+  font-size: 15px;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.about-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.about-feature:hover {
+  border-color: var(--accent-blue);
+  background: rgba(77, 124, 255, 0.05);
+}
+
+.about-feature-icon {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* Gallery Section */
+.gallery-track {
+  display: flex;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow-x: auto;
+  padding: 20px 0 40px;
+  scroll-snap-type: x mandatory;
+  cursor: grab;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.gallery-track::-webkit-scrollbar { display: none; }
+.gallery-track:active { cursor: grabbing; }
+
+.gallery-item {
+  min-width: 320px;
+  height: 400px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.gallery-item:hover {
+  transform: scale(1.03);
+  border-color: var(--accent-purple);
+  box-shadow: var(--glow-purple);
+}
+
+.gallery-item-visual {
+  height: 65%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-item-visual .gallery-3d {
+  font-size: 80px;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover .gallery-3d {
+  transform: scale(1.15) rotateY(15deg);
+}
+
+.gallery-item-visual::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 60%;
+  background: linear-gradient(to top, var(--bg-card), transparent);
+}
+
+.gallery-info {
+  padding: 20px 24px;
+}
+
+.gallery-info h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.gallery-info p {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* Why Choose Us */
+.why-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.wallet {
+  position: relative;
+  width: 280px;
+  height: 230px;
+  cursor: pointer;
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  transition: transform 0.4s ease;
+}
+
+@keyframes slideIntoPocket {
+  0% {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.wallet-back {
+  position: absolute;
+  bottom: 0;
+  width: 280px;
+  height: 200px;
+  background: #1e341e;
+  border-radius: 22px 22px 60px 60px;
+  z-index: 5;
+  box-shadow:
+    inset 0 25px 35px rgba(0, 0, 0, 0.4),
+    inset 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.card {
+  position: absolute;
+  width: 260px;
+  height: 140px;
+  left: 10px;
+  border-radius: 16px;
+  padding: 18px;
+  color: white;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
+    0 -4px 15px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+    z-index 0s;
+  animation: slideIntoPocket 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.card-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.card-center {
+  margin-top: 8px;
+}
+
+.card-desc {
+  font-size: 9px;
+  opacity: 0.8;
+  line-height: 1.3;
+  display: block;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.chip {
+  width: 32px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.label {
+  font-size: 8px;
+  opacity: 0.7;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+  display: block;
+}
+
+.value {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.card-number-wrapper {
+  text-align: right;
+}
+
+.hidden-stars {
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.card-number {
+  display: none;
+  font-size: 14px;
+  letter-spacing: 1px;
+  font-family: monospace;
+}
+
+.stripe {
+  background: #635bff;
+  bottom: 90px;
+  z-index: 10;
+  animation-delay: 0.1s;
+}
+
+.wise {
+  background: #9bd86a;
+  bottom: 65px;
+  z-index: 20;
+  animation-delay: 0.2s;
+}
+
+.paypal {
+  background: #ffffff;
+  color: #003087;
+  bottom: 40px;
+  z-index: 30;
+  animation-delay: 0.3s;
+}
+
+.paypal .chip {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.paypal .label {
+  color: #8c979d;
+}
+
+.pocket {
+  position: absolute;
+  bottom: 0;
+  width: 280px;
+  height: 160px;
+  z-index: 40;
+  filter: drop-shadow(0 15px 25px rgba(20, 40, 20, 0.4));
+}
+
+.pocket-content {
+  position: absolute;
+  top: 45px;
+  width: 100%;
+  text-align: center;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.eye-icon-wrapper {
+  margin-top: 8px;
+  height: 20px;
+  width: 20px;
+  position: relative;
+  opacity: 0.3;
+  transition: 0.3s;
+}
+
+.eye-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  stroke: #3be60b;
+  transition: 0.3s;
+}
+
+.wallet:hover {
+  transform: translateY(-5px);
+}
+
+.wallet:hover .eye-icon-wrapper {
+  opacity: 1;
+}
+
+.wallet:hover .stripe {
+  transform: translateY(-75px) rotate(-3deg);
+}
+
+.wallet:hover .wise {
+  transform: translateY(-45px) rotate(2deg);
+}
+
+.wallet:hover .paypal {
+  transform: translateY(-10px);
+}
+
+.card:hover {
+  z-index: 100 !important;
+  transition-delay: 0s !important;
+}
+
+.wallet:hover .stripe:hover {
+  transform: translateY(-60px) scale(1.05) rotate(0);
+}
+
+.wallet:hover .wise:hover {
+  transform: translateY(-70px) scale(1.05) rotate(0);
+}
+
+.wallet:hover .paypal:hover {
+  transform: translateY(-60px) scale(1.05) rotate(0);
+}
+
+.card:hover .hidden-stars {
+  display: none;
+}
+
+.card:hover .card-number {
+  display: block;
+}
+
+.wallet:hover .eye-slash {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.wallet:hover .eye-open {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+
+
+/* Contact Section */
+.contact-section {
+  background: var(--bg-secondary);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.contact-info h3 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.contact-info > p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  font-size: 15px;
+}
+
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.contact-detail-icon {
+  width: 48px; height: 48px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.contact-detail-text span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+.contact-detail-text p {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.contact-form-wrapper {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 40px;
+  backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-form-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 50%;
+  transform: translateX(-50%);
+  width: 100px; height: 3px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  border-radius: 2px;
+}
+
+.form-group {
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  transition: color 0.3s ease;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+  background: rgba(139, 92, 246, 0.03);
+}
+
+.form-group input:focus + label,
+.form-group textarea:focus + label {
+  color: var(--accent-purple);
+}
+
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-submit {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.form-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(77, 124, 255, 0.3);
+}
+
+/* Footer */
+.footer {
+  position: relative;
+  z-index: 1;
+  padding: 60px 40px 30px;
+  border-top: 1px solid var(--glass-border);
+  background: rgba(10, 10, 10, 0.95);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-text {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 12px;
+}
+
+.social-link {
+  width: 40px; height: 40px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.social-link:hover {
+  border-color: var(--accent-purple);
+  color: var(--accent-purple);
+  transform: translateY(-3px);
+  box-shadow: var(--glow-purple);
+}
+
+.footer-wave {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 60px;
+  overflow: hidden;
+  z-index: -1;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes ringRotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes cubeRotate {
+  0% { transform: rotateX(0) rotateY(0); }
+  25% { transform: rotateX(10deg) rotateY(90deg); }
+  50% { transform: rotateX(-5deg) rotateY(180deg); }
+  75% { transform: rotateX(10deg) rotateY(270deg); }
+  100% { transform: rotateX(0) rotateY(360deg); }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-visual { height: 300px; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-visual { height: 300px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .why-grid { flex-direction: column; }
+}
+
+@media (max-width: 768px) {
+  .nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .mobile-toggle { display: flex; }
+  
+  .mobile-nav {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.98);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  
+  .mobile-nav.open { opacity: 1; pointer-events: all; }
+  
+  .mobile-nav a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 24px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+  
+  .mobile-nav-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  section { padding: 80px 20px; }
+  .hero { padding: 100px 20px 60px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .about-features { grid-template-columns: 1fr; }
+  .about-cube-container { width: 200px; height: 200px; }
+  .cube-face .stat-number { font-size: 32px; }
+  .cube-front { transform: translateZ(100px); }
+  .cube-back { transform: rotateY(180deg) translateZ(100px); }
+  .cube-right { transform: rotateY(90deg) translateZ(100px); }
+  .cube-left { transform: rotateY(-90deg) translateZ(100px); }
+  .gallery-item { min-width: 260px; height: 340px; }
+  .why-grid { }
+  .contact-form-wrapper { padding: 24px; }
+  .footer-content { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+}
+
+/* Floating elements */
+.floating-el {
+  position: absolute;
+  animation: float 6s ease-in-out infinite;
+  opacity: 0.15;
+  font-size: 40px;
+  pointer-events: none;
+}
+
+.floating-el:nth-child(1) { top: 15%; left: 8%; animation-delay: 0s; }
+.floating-el:nth-child(2) { top: 25%; right: 10%; animation-delay: 1s; }
+.floating-el:nth-child(3) { bottom: 30%; left: 12%; animation-delay: 2s; }
+.floating-el:nth-child(4) { bottom: 20%; right: 8%; animation-delay: 3s; }
+.floating-el:nth-child(5) { top: 50%; left: 5%; animation-delay: 1.5s; }
+</style>
+</head>
+<body>
+
+<!-- Particle Background -->
+<canvas id="particles-canvas"></canvas>
+<div class="liquid-overlay" id="liquidOverlay"></div>
+
+<!-- Navigation -->
+<nav class="nav" id="navbar">
+  <a href="#" class="nav-logo" onclick="return false">
+    <div class="logo-icon">K</div>
+    <div>
+      <div class="logo-text">Kokila</div>
+      <div class="logo-sub">Printers</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Quote</button>
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="mobileClose">✕</button>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#gallery" class="mobile-link">Gallery</a>
+  <a href="#why" class="mobile-link">Why Us</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+  </div>
+  
+  <div class="orbital-rings">
+    <div class="ring ring-1"><div class="ring-dot"></div></div>
+    <div class="ring ring-2"><div class="ring-dot"></div></div>
+    <div class="ring ring-3"><div class="ring-dot"></div></div>
+  </div>
+
+  <div class="floating-el">🖨️</div>
+  <div class="floating-el">📇</div>
+  <div class="floating-el">📄</div>
+  <div class="floating-el">🎨</div>
+  <div class="floating-el">📋</div>
+
+  <div class="hero-3d" id="hero3d"></div>
+  
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Premium Printing Studio
+    </div>
+    <h1>High Quality<br><span class="gradient-text">Printing Solutions</span></h1>
+    <p class="hero-subtitle">Business Cards, Banners, Flyers & More — crafted with precision and delivered with excellence</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a Quote →</button>
+      <button class="btn-secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">View Services</button>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-tag">Our Services</div>
+    <h2>What We <span class="gradient-text">Print</span></h2>
+    <p>From business essentials to large format displays, we bring your vision to life</p>
+  </div>
+  
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">📇</div>
+      <h3>Business Card Printing</h3>
+      <p>Premium quality business cards with matte, glossy, and textured finishes. Make a lasting first impression.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🏗️</div>
+      <h3>Flex & Banner Printing</h3>
+      <p>Large format banners and flex prints for events, shops, and outdoor advertising. Vivid colors, durable materials.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">⚙️</div>
+      <h3>Offset Printing</h3>
+      <p>High-volume offset printing for books, magazines, catalogs, and bulk orders with consistent quality.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🖨️</div>
+      <h3>Digital Printing</h3>
+      <p>Fast turnaround digital prints for flyers, brochures, posters, and custom designs in any quantity.</p>
+      <div class="service-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about-section">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-cube-container">
+        <div class="about-cube">
+          <div class="cube-face cube-front">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="cube-face cube-back">
+            <div class="stat-number">10K+</div>
+            <div class="stat-label">Projects Done</div>
+          </div>
+          <div class="cube-face cube-right">
+            <div class="stat-number">99%</div>
+            <div class="stat-label">Satisfaction</div>
+          </div>
+          <div class="cube-face cube-left">
+            <div class="stat-number">24h</div>
+            <div class="stat-label">Fast Delivery</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="about-content reveal">
+      <div class="section-tag">About Us</div>
+      <h2>Crafting Print<br>Excellence Since 2011</h2>
+      <p>Kokila Printers has been a trusted name in the printing industry for over 15 years. We combine cutting-edge technology with creative expertise to deliver exceptional print solutions for businesses and individuals alike.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">✦</div>
+          Premium Materials
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">⚡</div>
+          Express Delivery
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🎯</div>
+          Precision Quality
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">💎</div>
+          Custom Solutions
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery">
+  <div class="section-header reveal">
+    <div class="section-tag">Our Work</div>
+    <h2>Print <span class="gradient-text">Gallery</span></h2>
+    <p>Explore our portfolio of stunning printed products</p>
+  </div>
+  
+  <div class="gallery-track" id="galleryTrack">
+    <div class="gallery-item">
+      <div class="gallery-item-visual" style="background: linear-gradient(135deg, rgba(77,124,255,0.15), rgba(139,92,246,0.1));">
+        <div class="gallery-3d">📇</div>
+      </div>
+      <div class="gallery-info">
+        <h3>Premium Business Cards</h3>
+        <p>Embossed, foil-stamped, matte & glossy</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-visual" style="background: linear-gradient(135deg, rgba(236,72,153,0.15), rgba(139,92,246,0.1));">
+        <div class="gallery-3d">📰</div>
+      </div>
+      <div class="gallery-info">
+        <h3>Brochures & Flyers</h3>
+        <p>Tri-fold, bi-fold, and custom layouts</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-visual" style="background: linear-gradient(135deg, rgba(6,214,160,0.15), rgba(77,124,255,0.1));">
+        <div class="gallery-3d">🪧</div>
+      </div>
+      <div class="gallery-info">
+        <h3>Banners & Signage</h3>
+        <p>Vinyl, fabric, and rollup banners</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-visual" style="background: linear-gradient(135deg, rgba(255,107,53,0.15), rgba(236,72,153,0.1));">
+        <div class="gallery-3d">📕</div>
+      </div>
+      <div class="gallery-info">
+        <h3>Books & Catalogs</h3>
+        <p>Perfect bound, saddle-stitched, hardcover</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-visual" style="background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(6,214,160,0.1));">
+        <div class="gallery-3d">🎁</div>
+      </div>
+      <div class="gallery-info">
+        <h3>Packaging Design</h3>
+        <p>Custom boxes, labels, and wrappers</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-visual" style="background: linear-gradient(135deg, rgba(77,124,255,0.15), rgba(236,72,153,0.1));">
+        <div class="gallery-3d">🧾</div>
+      </div>
+      <div class="gallery-info">
+        <h3>Stationery Sets</h3>
+        <p>Letterheads, envelopes, and notepads</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section id="why" class="about-section">
+  <div class="section-header reveal">
+    <div class="section-tag">Why Choose Us</div>
+    <h2>The Kokila <span class="gradient-text">Advantage</span></h2>
+    <p>What sets us apart from the rest</p>
+  </div>
+  
+  <div class="why-grid">
+    <div class="wallet">
+      <div class="wallet-back"></div>
+
+      <div class="card stripe">
+        <div class="card-inner">
+          <div class="card-top">
+            <span>Fast Delivery</span>
+            <div class="chip">⚡</div>
+          </div>
+          <div class="card-center">
+            <span class="card-desc">Same-day and next-day delivery options for urgent printing requirements</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card wise">
+        <div class="card-inner">
+          <div class="card-top">
+            <span>Affordable</span>
+            <div class="chip">💰</div>
+          </div>
+          <div class="card-center">
+            <span class="card-desc">Competitive prices without compromising on quality or service</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card paypal">
+        <div class="card-inner">
+          <div class="card-top">
+            <span><b style="color:#0079C1">High</b> Quality</span>
+            <div class="chip">💎</div>
+          </div>
+          <div class="card-center">
+            <span class="card-desc">State-of-the-art machinery and premium materials ensure every print is flawless</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pocket">
+        <svg class="pocket-svg" viewBox="0 0 280 160" fill="none">
+          <path
+            d="M 0 20 C 0 10, 5 10, 10 10 C 20 10, 25 25, 40 25 L 240 25 C 255 25, 260 10, 270 10 C 275 10, 280 10, 280 20 L 280 120 C 280 155, 260 160, 240 160 L 40 160 C 20 160, 0 155, 0 120 Z"
+            fill="#1e341e"
+          ></path>
+          <path
+            d="M 8 22 C 8 16, 12 16, 15 16 C 23 16, 27 29, 40 29 L 240 29 C 253 29, 257 16, 265 16 C 268 16, 272 16, 272 22 L 272 120 C 272 150, 255 152, 240 152 L 40 152 C 25 152, 8 152, 8 120 Z"
+            stroke="#3d5635"
+            stroke-width="1.5"
+            stroke-dasharray="6 4"
+          ></path>
+        </svg>
+        <div class="pocket-content">
+          <div style="color: #a7c59e; font-size: 14px; font-weight: 600;">
+            We Provide
+          </div>
+          <div class="eye-icon-wrapper">
+            <svg
+              class="eye-icon eye-slash"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+              <line x1="3" y1="3" x2="21" y2="21"></line>
+            </svg>
+            <svg
+              class="eye-icon eye-open"
+              style="opacity: 0;"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+  <div class="section-header reveal">
+    <div class="section-tag">Get In Touch</div>
+    <h2>Let's <span class="gradient-text">Talk Print</span></h2>
+    <p>Ready to start your next printing project?</p>
+  </div>
+  
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>We'd love to hear from you</h3>
+      <p>Drop us a message and we'll get back to you within 24 hours with a detailed quote for your project.</p>
+      
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">
+          <span>Address</span>
+          <p>KPM Complex, Main Road, Kokila</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📞</div>
+        <div class="contact-detail-text">
+          <span>Phone</span>
+          <p>+91 98765 43210</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">✉️</div>
+        <div class="contact-detail-text">
+          <span>Email</span>
+          <p>hello@kokilaprinters.com</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">🕐</div>
+        <div class="contact-detail-text">
+          <span>Working Hours</span>
+          <p>Mon – Sat: 9:00 AM – 8:00 PM</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="contact-form-wrapper reveal">
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="Enter your phone number" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" placeholder="Tell us about your printing needs..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-left">
+      <div class="logo-icon" style="width:36px;height:36px;font-size:16px;">K</div>
+      <div>
+        <div class="logo-text" style="font-size:15px;">Kokila</div>
+        <div class="footer-text">© 2026 Kokila Printers. All rights reserved.</div>
+      </div>
+    </div>
+    <div class="footer-socials">
+      <a href="#" class="social-link" onclick="return false" title="Facebook">f</a>
+      <a href="#" class="social-link" onclick="return false" title="Instagram">📷</a>
+      <a href="#" class="social-link" onclick="return false" title="WhatsApp">💬</a>
+      <a href="#" class="social-link" onclick="return false" title="Twitter">𝕏</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ==================== PARTICLES ====================
+const particleCanvas = document.getElementById('particles-canvas');
+const pCtx = particleCanvas.getContext('2d');
+let particles = [];
+const PARTICLE_COUNT = 80;
+
+function resizeParticleCanvas() {
+  particleCanvas.width = window.innerWidth;
+  particleCanvas.height = window.innerHeight;
+}
+resizeParticleCanvas();
+window.addEventListener('resize', resizeParticleCanvas);
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * particleCanvas.width;
+    this.y = Math.random() * particleCanvas.height;
+    this.size = Math.random() * 2 + 0.5;
+    this.speedX = (Math.random() - 0.5) * 0.3;
+    this.speedY = (Math.random() - 0.5) * 0.3;
+    this.opacity = Math.random() * 0.4 + 0.1;
+    this.hue = Math.random() > 0.5 ? 230 : 270;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > particleCanvas.width) this.speedX *= -1;
+    if (this.y < 0 || this.y > particleCanvas.height) this.speedY *= -1;
+  }
+  draw() {
+    pCtx.beginPath();
+    pCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    pCtx.fillStyle = `hsla(${this.hue}, 70%, 65%, ${this.opacity})`;
+    pCtx.fill();
+  }
+}
+
+for (let i = 0; i < PARTICLE_COUNT; i++) {
+  particles.push(new Particle());
+}
+
+function animateParticles() {
+  pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  
+  // Draw connections
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 150) {
+        pCtx.beginPath();
+        pCtx.strokeStyle = `rgba(77, 124, 255, ${0.05 * (1 - dist / 150)})`;
+        pCtx.lineWidth = 0.5;
+        pCtx.moveTo(particles[i].x, particles[i].y);
+        pCtx.lineTo(particles[j].x, particles[j].y);
+        pCtx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ==================== THREE.JS HERO ====================
+(function() {
+  const container = document.getElementById('hero3d');
+  if (!container) return;
+  
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.z = 8;
+  
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  container.appendChild(renderer.domElement);
+  
+  // Lighting
+  const ambientLight = new THREE.AmbientLight(0x4d7cff, 0.4);
+  scene.add(ambientLight);
+  
+  const pointLight1 = new THREE.PointLight(0x4d7cff, 1.5, 20);
+  pointLight1.position.set(5, 3, 5);
+  scene.add(pointLight1);
+  
+  const pointLight2 = new THREE.PointLight(0x8b5cf6, 1.2, 20);
+  pointLight2.position.set(-5, -2, 3);
+  scene.add(pointLight2);
+  
+  const pointLight3 = new THREE.PointLight(0xec4899, 0.8, 15);
+  pointLight3.position.set(0, 5, -3);
+  scene.add(pointLight3);
+  
+  // Materials
+  const cardMat = new THREE.MeshPhongMaterial({
+    color: 0x1a1a3e,
+    specular: 0x4d7cff,
+    shininess: 80,
+    transparent: true,
+    opacity: 0.85,
+  });
+  
+  const accentMat = new THREE.MeshPhongMaterial({
+    color: 0x2d2d5e,
+    specular: 0x8b5cf6,
+    shininess: 100,
+    transparent: true,
+    opacity: 0.8,
+  });
+  
+  const glowMat = new THREE.MeshPhongMaterial({
+    color: 0x4d7cff,
+    emissive: 0x4d7cff,
+    emissiveIntensity: 0.3,
+    transparent: true,
+    opacity: 0.6,
+  });
+  
+  // Floating objects
+  const objects = [];
+  
+  // Business cards (thin boxes)
+  for (let i = 0; i < 5; i++) {
+    const geo = new THREE.BoxGeometry(1.6, 0.04, 1);
+    const mesh = new THREE.Mesh(geo, cardMat.clone());
+    mesh.position.set(
+      (Math.random() - 0.5) * 12,
+      (Math.random() - 0.5) * 8,
+      (Math.random() - 0.5) * 6 - 2
+    );
+    mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+    scene.add(mesh);
+    objects.push({
+      mesh, 
+      rotSpeed: { x: (Math.random() - 0.5) * 0.008, y: (Math.random() - 0.5) * 0.012, z: (Math.random() - 0.5) * 0.005 },
+      floatOffset: Math.random() * Math.PI * 2,
+      floatSpeed: 0.3 + Math.random() * 0.4,
+      floatAmp: 0.3 + Math.random() * 0.5,
+      baseY: mesh.position.y
+    });
+  }
+  
+  // Brochures (taller thin boxes)
+  for (let i = 0; i < 3; i++) {
+    const geo = new THREE.BoxGeometry(1.2, 0.03, 1.7);
+    const mesh = new THREE.Mesh(geo, accentMat.clone());
+    mesh.position.set(
+      (Math.random() - 0.5) * 14,
+      (Math.random() - 0.5) * 8,
+      (Math.random() - 0.5) * 5 - 3
+    );
+    mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random());
+    scene.add(mesh);
+    objects.push({
+      mesh,
+      rotSpeed: { x: (Math.random() - 0.5) * 0.006, y: (Math.random() - 0.5) * 0.01, z: (Math.random() - 0.5) * 0.004 },
+      floatOffset: Math.random() * Math.PI * 2,
+      floatSpeed: 0.2 + Math.random() * 0.3,
+      floatAmp: 0.4 + Math.random() * 0.6,
+      baseY: mesh.position.y
+    });
+  }
+  
+  // Printer-like box
+  const printerGeo = new THREE.BoxGeometry(2, 0.8, 1.2);
+  const printerMesh = new THREE.Mesh(printerGeo, accentMat.clone());
+  printerMesh.position.set(4.5, -1.5, -4);
+  printerMesh.rotation.set(0.2, -0.5, 0.1);
+  scene.add(printerMesh);
+  objects.push({
+    mesh: printerMesh,
+    rotSpeed: { x: 0.002, y: 0.005, z: 0.001 },
+    floatOffset: 0,
+    floatSpeed: 0.15,
+    floatAmp: 0.3,
+    baseY: printerMesh.position.y
+  });
+  
+  // Paper tray on printer
+  const trayGeo = new THREE.BoxGeometry(1.5, 0.1, 0.8);
+  const trayMesh = new THREE.Mesh(trayGeo, glowMat.clone());
+  trayMesh.position.set(4.5, -1.0, -4);
+  trayMesh.rotation.copy(printerMesh.rotation);
+  scene.add(trayMesh);
+  objects.push({
+    mesh: trayMesh,
+    rotSpeed: { x: 0.002, y: 0.005, z: 0.001 },
+    floatOffset: 0,
+    floatSpeed: 0.15,
+    floatAmp: 0.3,
+    baseY: trayMesh.position.y
+  });
+  
+  // Banner rolls (cylinders)
+  for (let i = 0; i < 2; i++) {
+    const geo = new THREE.CylinderGeometry(0.15, 0.15, 2.5, 16);
+    const mesh = new THREE.Mesh(geo, glowMat.clone());
+    mesh.position.set(
+      (Math.random() - 0.5) * 10 - 3,
+      (Math.random() - 0.5) * 6,
+      (Math.random() - 0.5) * 4 - 3
+    );
+    mesh.rotation.set(Math.random() * Math.PI, 0, Math.random() * Math.PI * 0.5);
+    scene.add(mesh);
+    objects.push({
+      mesh,
+      rotSpeed: { x: (Math.random() - 0.5) * 0.01, y: 0.008, z: (Math.random() - 0.5) * 0.005 },
+      floatOffset: Math.random() * Math.PI * 2,
+      floatSpeed: 0.25 + Math.random() * 0.2,
+      floatAmp: 0.5,
+      baseY: mesh.position.y
+    });
+  }
+  
+  // Small floating spheres (like dots in the reference)
+  for (let i = 0; i < 15; i++) {
+    const geo = new THREE.SphereGeometry(0.05 + Math.random() * 0.08, 12, 12);
+    const mat = new THREE.MeshPhongMaterial({
+      color: [0x4d7cff, 0x8b5cf6, 0xec4899, 0x06d6a0][Math.floor(Math.random() * 4)],
+      emissive: [0x4d7cff, 0x8b5cf6, 0xec4899, 0x06d6a0][Math.floor(Math.random() * 4)],
+      emissiveIntensity: 0.5,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(
+      (Math.random() - 0.5) * 16,
+      (Math.random() - 0.5) * 10,
+      (Math.random() - 0.5) * 8
+    );
+    scene.add(mesh);
+    objects.push({
+      mesh,
+      rotSpeed: { x: 0, y: 0, z: 0 },
+      floatOffset: Math.random() * Math.PI * 2,
+      floatSpeed: 0.5 + Math.random() * 0.5,
+      floatAmp: 0.5 + Math.random() * 1,
+      baseY: mesh.position.y
+    });
+  }
+
+  // Mouse tracking
+  let mouseX = 0, mouseY = 0;
+  document.addEventListener('mousemove', (e) => {
+    mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+    mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+  });
+  
+  // Animation
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+    
+    objects.forEach(obj => {
+      obj.mesh.rotation.x += obj.rotSpeed.x;
+      obj.mesh.rotation.y += obj.rotSpeed.y;
+      obj.mesh.rotation.z += obj.rotSpeed.z;
+      obj.mesh.position.y = obj.baseY + Math.sin(t * obj.floatSpeed + obj.floatOffset) * obj.floatAmp;
+    });
+    
+    // Subtle camera movement with mouse
+    camera.position.x += (mouseX * 1.5 - camera.position.x) * 0.02;
+    camera.position.y += (mouseY * 1 - camera.position.y) * 0.02;
+    camera.lookAt(0, 0, -2);
+    
+    // Animate lights
+    pointLight1.position.x = Math.sin(t * 0.3) * 5;
+    pointLight1.position.y = Math.cos(t * 0.2) * 3;
+    pointLight2.position.x = Math.cos(t * 0.25) * 5;
+    pointLight2.position.z = Math.sin(t * 0.15) * 3;
+    
+    renderer.render(scene, camera);
+  }
+  animate();
+  
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+})();
+
+// ==================== NAV SCROLL ====================
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ==================== LIQUID EFFECT ====================
+const liquidOverlay = document.getElementById('liquidOverlay');
+let liquidX = 0, liquidY = 0;
+let currentX = 0, currentY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  if (window.scrollY < window.innerHeight) {
+    liquidX = e.clientX;
+    liquidY = e.clientY;
+    liquidOverlay.classList.add('active');
+  } else {
+    liquidOverlay.classList.remove('active');
+  }
+});
+
+document.addEventListener('scroll', () => {
+  if (window.scrollY > window.innerHeight) {
+    liquidOverlay.classList.remove('active');
+  }
+});
+
+function animateLiquid() {
+  currentX += (liquidX - currentX) * 0.1;
+  currentY += (liquidY - currentY) * 0.1;
+  
+  liquidOverlay.style.background = `radial-gradient(600px circle at ${currentX}px ${currentY}px, 
+    rgba(77, 124, 255, 0.15), 
+    rgba(139, 92, 246, 0.1), 
+    transparent 70%)`;
+  
+  requestAnimationFrame(animateLiquid);
+}
+animateLiquid();
+
+// ==================== MOBILE NAV ====================
+const mobileToggle = document.getElementById('mobileToggle');
+const mobileNav = document.getElementById('mobileNav');
+const mobileClose = document.getElementById('mobileClose');
+
+mobileToggle.addEventListener('click', () => mobileNav.classList.add('open'));
+mobileClose.addEventListener('click', () => mobileNav.classList.remove('open'));
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => mobileNav.classList.remove('open'));
+});
+
+// ==================== SCROLL REVEAL ====================
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, index * 100);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+// ==================== 3D CARD TILT ====================
+document.querySelectorAll('.service-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = (y - centerY) / centerY * -8;
+    const rotateY = (x - centerX) / centerX * 8;
+    card.style.transform = `translateY(-8px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+  
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// ==================== GALLERY DRAG ====================
+const galleryTrack = document.getElementById('galleryTrack');
+let isDown = false, startX, scrollLeft;
+
+galleryTrack.addEventListener('mousedown', (e) => {
+  isDown = true;
+  startX = e.pageX - galleryTrack.offsetLeft;
+  scrollLeft = galleryTrack.scrollLeft;
+});
+
+galleryTrack.addEventListener('mouseleave', () => isDown = false);
+galleryTrack.addEventListener('mouseup', () => isDown = false);
+galleryTrack.addEventListener('mousemove', (e) => {
+  if (!isDown) return;
+  e.preventDefault();
+  const x = e.pageX - galleryTrack.offsetLeft;
+  galleryTrack.scrollLeft = scrollLeft - (x - startX) * 1.5;
+});
+
+// Touch support
+galleryTrack.addEventListener('touchstart', (e) => {
+  startX = e.touches[0].pageX - galleryTrack.offsetLeft;
+  scrollLeft = galleryTrack.scrollLeft;
+});
+
+galleryTrack.addEventListener('touchmove', (e) => {
+  const x = e.touches[0].pageX - galleryTrack.offsetLeft;
+  galleryTrack.scrollLeft = scrollLeft - (x - startX);
+});
+
+// ==================== FORM HANDLER ====================
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  const originalText = btn.textContent;
+  btn.textContent = '✓ Message Sent!';
+  btn.style.background = 'linear-gradient(135deg, #06d6a0, #4d7cff)';
+  
+  setTimeout(() => {
+    btn.textContent = originalText;
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+}
+
+// ==================== SMOOTH SCROLL FIX ====================
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
